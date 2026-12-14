@@ -1,40 +1,73 @@
 # Qt Chat & File Management System
 
 **基于 Qt / C++ 的客户端-服务器（C/S）即时通信与文件管理项目。**  
-**A Qt/C++ client-server application for user communication and remote file management.**
+**A Qt/C++ client-server application for communication and remote file management.**
 
-本项目采用 TCP Socket 进行客户端与服务端通信，通过自定义应用层协议交换控制消息和文件数据。项目包含用户注册与登录、在线用户查询、文件目录管理、分块上传及文件分享等功能。
+本项目采用 TCP Socket 进行客户端与服务端通信，通过自定义应用层协议交换控制消息和文件数据。项目包含用户注册与登录、在线用户查询、文件目录管理、文件上传及文件分享等功能。
 
-This project uses TCP sockets for client-server communication and a custom application-layer protocol for control messages and file transfer. It includes account registration and login, online-user lookup, remote file management, chunked file uploads, and file sharing.
+This project uses TCP sockets for client-server communication and a custom application-layer protocol for control messages and file data. It includes account registration and login, online-user lookup, remote file management, file uploads, and file sharing.
 
 ---
 
-## Features | 项目功能
+## 软件展示 | Screenshots
 
-- **Account Management | 用户管理**
+### 1. 用户登录 | User Login
+用户通过账号和密码登录文件客户端。  
+Users can log in to the file client using their account credentials.
+
+![User Login](Screenshots/login.png)
+
+### 2. 文件管理主界面 | File Management Interface
+客户端提供文件浏览、刷新、新建文件夹、重命名、删除、上传及分享等操作。  
+The client provides file browsing, refreshing, folder creation, renaming, deletion, uploading, and sharing.
+
+![File Management](Screenshots/main-window.png)
+
+### 3. 用户查找 | User Search
+支持通过用户名查找其他用户，并根据查询结果提示用户状态。  
+Users can search for other accounts by username and view the returned user status.
+
+![User Search](Screenshots/user-search.png)
+
+### 4. 文件夹管理 | Folder Management
+客户端支持在服务端文件目录中创建文件夹等管理操作。  
+The client supports folder creation and other management operations in the server-side file directory.
+
+![Folder Management](Screenshots/folder-management.png)
+
+### 5. 文件上传 | File Upload
+客户端支持向服务端上传文件，并在操作完成后显示状态提示。  
+The client supports uploading files to the server and displays a status message when the operation completes.
+
+![File Upload](Screenshots/file-upload.png)
+
+---
+
+## 项目功能 | Features
+
+- **用户管理 | Account Management**
   - 用户注册与登录。
   - 基于 SQLite 保存账户信息。
   - 使用随机盐值和 PBKDF2-HMAC-SHA256 派生密码摘要。
 
-- **Online Users | 在线用户**
-  - 查询在线用户列表。
-  - 查询指定用户是否存在及其在线状态。
+- **在线用户 | Online Users**
+  - 查询在线用户。
+  - 查询指定用户及其状态。
 
-- **Remote File Management | 远程文件管理**
-  - 浏览当前用户的文件和目录。
-  - 创建目录、删除文件或空目录、重命名文件或目录。
-  - 每个用户使用独立的服务端文件目录。
+- **远程文件管理 | Remote File Management**
+  - 浏览用户文件和目录。
+  - 创建文件夹、删除文件或目录、重命名文件或目录。
+  - 服务端为用户维护独立的文件存储目录。
 
-- **File Transfer | 文件传输**
-  - 支持文件分块上传。
-  - 使用固定大小的数据块传输文件内容。
-  - 服务端通过 `QSaveFile` 完成文件写入与提交。
+- **文件传输 | File Transfer**
+  - 支持文件上传。
+  - 文件内容通过 TCP 连接传输。
 
-- **File Sharing | 文件分享**
-  - 向在线用户发送文件分享邀请。
-  - 接收方可以选择接受或拒绝分享。
+- **文件分享 | File Sharing**
+  - 向其他用户发送文件分享邀请。
+  - 接收方可以处理分享请求。
 
-## Tech Stack | 技术栈
+## 技术栈 | Tech Stack
 
 - **Language:** C++
 - **Framework:** Qt 5.14.2
@@ -42,40 +75,35 @@ This project uses TCP sockets for client-server communication and a custom appli
 - **UI:** Qt Widgets
 - **Networking:** Qt Network (`QTcpServer`, `QTcpSocket`)
 - **Database:** Qt SQL + SQLite
-- **Protocol:** Custom TCP framing with JSON control messages and binary file chunks
+- **Protocol:** Custom TCP application-layer protocol
 
-## Architecture | 项目架构
+## 项目结构 | Project Structure
 
 ```text
 Qt-Chat-System/
 ├── Client/
 │   ├── Client.pro
-│   ├── main.cpp
-│   ├── client.h
-│   ├── client.cpp
-│   ├── client.config
-│   └── config.qrc
+│   └── ...                 # Client source, headers, forms and resources
 ├── Server/
 │   ├── Server.pro
-│   ├── main.cpp
-│   ├── mytcpsocket.h
-│   ├── mytcpsocket.cpp
-│   ├── operatedb.h
-│   ├── operatedb.cpp
-│   ├── server.config
-│   └── res.qrc
-├── protocol.h
+│   └── ...                 # Server source, headers, forms and resources
+├── Screenshots/
+│   ├── login.png
+│   ├── main-window.png
+│   ├── user-search.png
+│   ├── folder-management.png
+│   └── file-upload.png
+├── protocol.h              # Shared protocol definition
 ├── .gitignore
 └── README.md
 ```
 
-`protocol.h` 位于仓库根目录，由客户端和服务端共同引用，定义消息类型、数据包头、协议编解码、TCP 帧接收及连接配置读取逻辑。
+`protocol.h` 位于仓库根目录，由客户端和服务端共同使用。  
+`protocol.h` is located in the repository root and is shared by the client and server.
 
-`protocol.h` is shared by both applications. It defines message types, the packet header, protocol serialization, TCP frame reception, and connection configuration loading.
+## 编译与运行 | Build & Run
 
-## Build & Run | 编译与运行
-
-### Requirements | 环境要求
+### 环境要求 | Requirements
 
 - Qt 5.14.2（建议使用项目原有的 Qt 5.14.2 MinGW 64-bit Kit）
 - Qt Creator
@@ -83,63 +111,50 @@ Qt-Chat-System/
 - Qt modules: Widgets, Network, SQL
 - SQLite driver (`QSQLITE`)
 
-### Build | 编译
+### 编译步骤 | Build Steps
 
-1. Clone this repository:
+1. Clone the repository:
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/zhanghuize93-maker/Qt-Chat-System.git
    ```
 
-2. 使用 Qt Creator 打开 `Server/Server.pro`，选择兼容的 Qt 5.14.2 MinGW 64-bit Kit，构建并运行服务端。
+2. 使用 Qt Creator 打开 `Server/Server.pro`，选择兼容的 Qt Kit，构建并启动服务端。  
+   Open `Server/Server.pro` in Qt Creator, select a compatible Qt Kit, then build and run the server.
 
-   Open `Server/Server.pro` in Qt Creator, select a compatible Qt 5.14.2 MinGW 64-bit Kit, then build and run the server.
+3. 使用 Qt Creator 打开 `Client/Client.pro`，使用相同或兼容的 Qt Kit，构建并启动客户端。  
+   Open `Client/Client.pro` in Qt Creator, use the same or a compatible Qt Kit, then build and run the client.
 
-3. 再使用 Qt Creator 打开 `Client/Client.pro`，使用相同 Kit 构建并运行客户端。
+4. 默认连接地址及端口以项目配置文件为准。若客户端和服务端运行在同一台电脑上，可使用本机地址；跨设备运行时请按实际网络环境调整配置。  
+   Use the endpoint configured in the project configuration files. For separate machines, update the address according to your network environment.
 
-   Open `Client/Client.pro` in Qt Creator, use the same Kit, then build and run the client.
+### 配置说明 | Configuration
 
-4. 默认配置使用 `127.0.0.1:8888`，适用于客户端和服务端运行在同一台电脑的情况。
+- `Client/client.config`：客户端连接服务端所需的配置。
+- `Server/server.config`：服务端监听及相关配置。
 
-   The default endpoint is `127.0.0.1:8888`, intended for running the client and server on the same machine.
-
-### Configuration | 配置说明
-
-- `Client/client.config`：服务端地址和端口。
-- `Server/server.config`：监听地址、端口和文件存储目录。
-
-配置文件通过 Qt Resource System（`.qrc`）打包进程序。修改配置后，需要重新构建对应项目。
-
+配置文件通过 Qt Resource System（`.qrc`）打包进程序。修改配置后，需要重新构建对应项目。  
 The configuration files are embedded through the Qt Resource System (`.qrc`). Rebuild the corresponding application after changing them.
 
-如需在局域网中使用，请根据实际网络环境修改客户端连接地址和服务端监听地址，并确认防火墙允许对应端口通信。不要在未做安全评估的情况下将服务端直接暴露到公网。
+## 协议说明 | Protocol Notes
 
-For LAN usage, configure the client destination and server listening address for your network, and allow the port through the firewall. Do not expose the server directly to the public Internet without a security review.
+客户端与服务端通过 TCP 字节流交换数据。接收端需要依据协议中的长度信息组装完整消息，不能假设一次读取操作就对应一个完整数据包。
 
-## Protocol Overview | 协议说明
+The client and server exchange data over a TCP byte stream. The receiver must use the protocol's length information to assemble complete messages; one read operation is not assumed to contain exactly one complete packet.
 
-The shared protocol defines:
+## Git 提交说明 | Git Notes
 
-- A fixed-size packet header containing total packet size, message type, and body length.
-- JSON objects for control messages.
-- Binary payloads for file chunks.
-- Request message identifiers using odd values; the corresponding response uses the next identifier.
-- A maximum message body size and a dedicated file-chunk size limit.
+Qt Creator 的个人配置文件、构建目录、编译产物及运行时生成的数据不应提交到仓库。本项目通过 `.gitignore` 排除常见的本地构建文件和临时文件。
 
-客户端与服务端通过 TCP 字节流传输数据，因此接收端需要依据数据包头中的长度信息组装完整消息，而不能假设一次 `readyRead` 就对应一个完整数据包。
+Qt Creator user-specific settings, build directories, compiled artifacts, and runtime-generated data should not be committed. The `.gitignore` excludes common local build and temporary files.
 
-TCP is a byte stream. The receiver uses the packet length in the header to determine when a complete frame has arrived; one `readyRead` event is not assumed to contain exactly one complete packet.
+## 资源与许可 | Assets & Licensing
 
-## Notes | 说明
+本项目未指定开源许可证。若项目包含第三方资源或依赖，请在重新分发前确认其许可证及使用条款。
 
-- 运行时 SQLite 数据库 `user.db` 和用户文件存储目录 `storage/` 由服务端生成，不应提交到仓库。
-- Qt Creator 的个人配置文件、构建目录和编译产物已通过 `.gitignore` 排除。
-- 本仓库应保留 `Client/`、`Server/` 和根目录的 `protocol.h`；早期独立练习工程及历史备份不属于当前主工程结构。
+No open-source license has been specified for this project. Check the licenses and terms of any third-party assets or dependencies before redistribution.
 
-- The runtime SQLite database (`user.db`) and user storage directory (`storage/`) are generated by the server and should not be committed.
-- Qt Creator user settings, build directories, and compiled artifacts are excluded by `.gitignore`.
-- Keep `Client/`, `Server/`, and the root-level `protocol.h` as the main project. Earlier standalone exercises and historical backups are not part of the current main project structure.
+## 项目状态 | Project Status
 
-## License | 许可证
-
-No license has been specified. Check the licenses of any third-party assets or dependencies before redistribution.
+这是一个个人学习与实践项目。项目功能和实现可能在后续持续完善。  
+This is a personal learning and development project. Features and implementation may evolve over time.
