@@ -1,0 +1,53 @@
+# Qt Creator user-specific project settings
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qmlproject.user
+.qtcreator/
+.qt/
+.user/
+
+# Qt / qmake generated build files and directories
+build/
+build-*/
+debug/
+release/
+Makefile
+Makefile.*
+.qmake.stash
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# IDE / editor files
+.vs/
+.vscode/
+.idea/
+
+# Runtime database and generated user data
+user.db
+user.db-journal
+user.db-shm
+user.db-wal
+storage/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
